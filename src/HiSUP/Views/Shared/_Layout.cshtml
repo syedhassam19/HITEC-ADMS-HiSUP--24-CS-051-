@@ -1,0 +1,53 @@
+@{
+    var currentPath = Context.Request.Path.Value?.ToLower() ?? "";
+    bool IsActive(string segment) => currentPath.Contains(segment);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — HiSUP</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="seal">HU</div>
+                <div class="brand-text">HiSUP<small>HITEC Smart University Portal</small></div>
+            </div>
+
+            <nav class="nav-group">
+                <div class="nav-label">Academics</div>
+                <a class="nav-link @(IsActive("dashboard") ? "active" : "")" href="/Student/Dashboard">Dashboard</a>
+                <a class="nav-link @(IsActive("register") ? "active" : "")" href="/Student/Register">Course Registration</a>
+                <a class="nav-link @(IsActive("transcript") ? "active" : "")" href="/Student/Transcript">Transcript</a>
+            </nav>
+
+            <nav class="nav-group">
+                <div class="nav-label">Campus Services</div>
+                <a class="nav-link @(IsActive("library") ? "active" : "")" href="/Library/Search">Library</a>
+                <a class="nav-link @(IsActive("fee") ? "active" : "")" href="/Student/Fees">Fee Payments</a>
+            </nav>
+
+            <nav class="nav-group">
+                <div class="nav-label">Administration</div>
+                <a class="nav-link @(IsActive("auditlog") ? "active" : "")" href="/Admin/AuditLog">Audit Log</a>
+                <a class="nav-link @(IsActive("analytics") ? "active" : "")" href="/Finance/Analytics">Fee Analytics</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Signed in as <strong style="color:#fff">Hamza Tariq</strong><br/>
+                HU-2022-0001
+            </div>
+        </aside>
+
+        <main class="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/js/site.js"></script>
+</body>
+</html>

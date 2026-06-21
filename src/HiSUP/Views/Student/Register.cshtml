@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Course Registration";
+}
+<div class="page-header">
+    <div>
+        <div class="eyebrow">Fall 2025</div>
+        <h1>Course Registration</h1>
+        <p>Seat counts update live. Enrollment runs through <code class="mono">EnrollInCourse</code>, which locks the
+        section row, checks prerequisites, and commits inside an explicit transaction.</p>
+    </div>
+</div>
+
+<table class="table-premium">
+    <thead>
+        <tr><th>Code</th><th>Course</th><th>Faculty</th><th>Credit Hrs</th><th>Seats</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="mono">CS402</td><td>Advanced Database Management Systems</td><td>Dr. Ayesha Khan</td><td>3</td>
+            <td><span class="badge badge-warn" id="seats-4">27 / 30</span></td>
+            <td><button class="btn btn-ghost" data-section="4" onclick="enroll(this)">Enroll</button></td>
+        </tr>
+        <tr>
+            <td class="mono">CS301</td><td>Database Systems</td><td>Dr. Ayesha Khan</td><td>3</td>
+            <td><span class="badge badge-success" id="seats-3">18 / 30</span></td>
+            <td><button class="btn btn-ghost" data-section="3" onclick="enroll(this)">Enroll</button></td>
+        </tr>
+        <tr>
+            <td class="mono">EE101</td><td>Circuit Analysis</td><td>Dr. Sara Malik</td><td>3</td>
+            <td><span class="badge badge-danger" id="seats-5">40 / 40 · Full</span></td>
+            <td><button class="btn btn-ghost" disabled>Full</button></td>
+        </tr>
+    </tbody>
+</table>
+
+<div id="enroll-toast" style="display:none; margin-top:16px;" class="card"></div>
+
+<script>
+    // Demo-only client logic — the real call hits POST /Student/Enroll which executes
+    // dbo.EnrollInCourse via ADO.NET and returns success/failure including the THROWN message.
+    function enroll(btn) {
+        const sectionId = btn.dataset.section;
+        const toast = document.getElementById('enroll-toast');
+        toast.style.display = 'block';
+        toast.innerHTML = `<strong>Submitting…</strong> calling EnrollInCourse(@@StudentID, @@SectionID=${sectionId})`;
+        setTimeout(() => {
+            toast.innerHTML = `<span class="badge badge-success">Enrolled</span> Seat confirmed — trg_AfterEnrollment incremented SeatsTaken.`;
+        }, 700);
+    }
+</script>

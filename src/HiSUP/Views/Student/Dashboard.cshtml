@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="page-header">
+    <div>
+        <div class="eyebrow">Fall 2025 · Semester 7</div>
+        <h1>Welcome back, Hamza</h1>
+        <p>Here's where things stand across your academics, attendance, and fee account.</p>
+    </div>
+    <a class="btn btn-brass" href="/Student/Register">Register for Courses</a>
+</div>
+
+<div class="grid grid-3" style="margin-bottom:18px;">
+    <div class="card" style="display:flex; align-items:center; gap:18px;">
+        <div class="gpa-ring" style="--pct:88;">
+            <div class="gpa-ring-inner"><span class="num">3.52</span><span class="lbl">CGPA</span></div>
+        </div>
+        <div>
+            <div class="card-label">Department Rank</div>
+            <div class="card-value" style="font-size:24px;">#3</div>
+            <div class="card-sub">of 142 · Computer Science</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">Attendance — CS402</div>
+        <div class="card-value" style="font-size:24px;">86%</div>
+        <div class="bar-track" style="margin-top:12px;"><div class="bar-fill sage" style="width:86%;"></div></div>
+        <div class="card-sub">Above the 75% minimum requirement</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">Fee Balance — Fall 2025</div>
+        <div class="card-value mono" style="font-size:24px;">Rs 50,000</div>
+        <div class="bar-track" style="margin-top:12px;"><div class="bar-fill" style="width:60%;"></div></div>
+        <div class="card-sub">Rs 75,000 of Rs 125,000 paid · <a href="/Student/Fees" style="color:var(--brass); font-weight:600;">Pay now →</a></div>
+    </div>
+</div>
+
+<h3 style="margin:30px 0 12px;">Current Enrollment</h3>
+<table class="table-premium">
+    <thead>
+        <tr><th>Code</th><th>Course</th><th>Section</th><th>Credit Hrs</th><th>Attendance</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="mono">CS301</td><td>Database Systems</td><td>Sec A — Dr. Khan</td><td>3</td>
+            <td><span class="badge badge-success">86%</span></td>
+            <td><span class="badge badge-success">Active</span></td>
+        </tr>
+        <tr>
+            <td class="mono">CS201</td><td>Data Structures</td><td>Sec B — Mr. Ahmed</td><td>3</td>
+            <td><span class="badge badge-warn">71%</span></td>
+            <td><span class="badge badge-success">Active</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<p style="margin-top:18px; font-size:12px; color:var(--slate-dim);">
+    This page is powered by <code class="mono">vw_StudentDashboard</code> (window functions for department rank)
+    joined with <code class="mono">fn_GetAttendancePercentage</code> and <code class="mono">fn_GetOutstandingFee</code>.
+</p>

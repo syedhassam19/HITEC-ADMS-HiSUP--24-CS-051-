@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Sign In";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign In — HiSUP</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="auth-screen">
+        <div class="auth-art">
+            <div class="seal">HU</div>
+            <h1>The campus, organized.</h1>
+            <p>One portal for registration, results, fees, and library services — built on HITEC University Taxila's academic record system.</p>
+        </div>
+        <div class="auth-form-side">
+            <div class="auth-card">
+                <div class="eyebrow">HiSUP Access</div>
+                <h2 style="margin-bottom:6px;">Sign in to your account</h2>
+                <p style="color:var(--slate-dim); margin-bottom:26px;">Use your university-issued credentials.</p>
+
+                <form method="post" asp-action="Login" asp-controller="Account">
+                    <div style="margin-bottom:16px;">
+                        <label for="Username">Username</label>
+                        <input class="form-control" type="text" id="Username" name="Username" placeholder="HU-2022-0001" required />
+                    </div>
+                    <div style="margin-bottom:22px;">
+                        <label for="Password">Password</label>
+                        <input class="form-control" type="password" id="Password" name="Password" placeholder="••••••••" required />
+                    </div>
+                    <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">Sign In</button>
+                </form>
+
+                <p style="margin-top:22px; font-size:12px; color:var(--slate-dim);">
+                    Roles: Student · Faculty · Admin · Finance — redirect handled by ASP.NET Core Identity
+                    based on the role claim after sign-in.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

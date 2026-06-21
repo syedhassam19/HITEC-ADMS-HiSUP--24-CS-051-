@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Audit Log";
+}
+<div class="page-header">
+    <div>
+        <div class="eyebrow">Administration</div>
+        <h1>Audit Log</h1>
+        <p>Every INSERT/UPDATE/DELETE on Students, FeePayments, and Grades — captured automatically by trigger, with Row-Level Security applied so only db_admin sees cross-student rows.</p>
+    </div>
+</div>
+
+<table class="table-premium">
+    <thead><tr><th>Time</th><th>Table</th><th>Operation</th><th>Record</th><th>Changed By</th></tr></thead>
+    <tbody>
+        <tr><td class="mono">2026-06-21 09:14</td><td>Grades</td><td><span class="badge badge-warn">UPDATE</span></td><td class="mono">EnrollmentID 2</td><td class="mono">app_faculty_user</td></tr>
+        <tr><td class="mono">2026-06-21 08:52</td><td>FeePayments</td><td><span class="badge badge-success">INSERT</span></td><td class="mono">PaymentID 4</td><td class="mono">app_finance_user</td></tr>
+        <tr><td class="mono">2026-06-20 17:30</td><td>Students</td><td><span class="badge badge-danger">DELETE</span></td><td class="mono">StudentID 9</td><td class="mono">app_admin_user</td></tr>
+    </tbody>
+</table>

@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Fee Analytics";
+}
+<div class="page-header">
+    <div>
+        <div class="eyebrow">Finance</div>
+        <h1>Fee Analytics</h1>
+        <p>Running total built with <code class="mono">SUM(AmountPaid) OVER (ORDER BY PaymentDate)</code>.</p>
+    </div>
+</div>
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-label">Collected this semester</div>
+        <div class="card-value mono">Rs 8.4M</div>
+        <div class="card-sub">Running total across 312 payments</div>
+    </div>
+    <div class="card">
+        <div class="card-label">Defaulters (vw_FeeDefaulters)</div>
+        <div class="card-value">37</div>
+        <div class="card-sub">Students with an outstanding balance</div>
+    </div>
+</div>
